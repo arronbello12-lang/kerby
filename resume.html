@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="initial-scale=1, maximum-scale=1">
+    <title>Resume - My Portfolio</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/font-awesome.min.css">
+
+    <style>
+         body { 
+            font-family: 'Poppins', sans-serif;
+            background-color: #beefcb;
+            font-size: 20px;
+        }
+        /* Mobile Navigation Styles */
+        @media (max-width: 991px) {
+            .banner_title {
+                font-size: 2.5rem !important;
+                text-align: center;
+            }
+            .navbar-collapse {
+                background: rgba(16, 184, 209, 0.95);
+                padding: 1rem;
+                border-radius: 10px;
+                margin-top: 1rem;
+            }
+            .nav-link {
+                padding: 0.8rem !important;
+                text-align: center;
+            }
+        }
+        /* Tablet Styles */
+        @media (max-width: 768px) {
+            .resume_section {
+                padding: 40px 0;
+            }
+            .resume_title {
+                font-size: 2.5rem !important;
+                text-align: center;
+                margin-bottom: 2rem;
+            }
+            .section_box {
+                padding: 20px;
+                margin-bottom: 2rem;
+            }
+            .section_box h2 {
+                font-size: 1.8rem !important;
+                text-align: center;
+            }
+            .section_box h3 {
+                font-size: 1.3rem !important;
+                text-align: center;
+            }
+            .resume_item p {
+                text-align: center;
+            }
+            .footer_text {
+                text-align: center;
+            }
+            .social_icon ul {
+                justify-content: center;
+            }
+        }
+        /* Mobile Styles */
+        @media (max-width: 576px) {
+            .container {
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+            .resume_title {
+                font-size: 2rem !important;
+            }
+            .section_box h2 {
+                font-size: 1.6rem !important;
+            }
+            .section_box h3 {
+                font-size: 1.2rem !important;
+            }
+            .resume_section ul li {
+                font-size: 1.1rem !important;
+            }
+            .resume_item p {
+                font-size: 1.1rem !important;
+            }
+            .col-md-6 {
+                margin-bottom: 1.5rem;
+            }
+        }
+        /* Resume section styles */
+        .resume_section h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        .resume_section h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+        .resume_section p {
+            font-size: 1.4rem;
+        }
+        .resume_section ul li {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+        .resume_section .section_box {
+            margin-bottom: 3rem;
+        }
+        .header_section { 
+            background: transparent; 
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            width: 100%;
+            z-index: 1000;
+        }
+        .navbar-brand img { 
+            max-height: 50px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+        }
+        .nav-link { 
+            font-weight: 500; 
+            color: rgba(255, 255, 255, 0.9) !important; 
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 1rem;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 50%;
+            background: #ffffff;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+        }
+        .nav-link:hover::after {
+            width: 100%;
+            left: 0;
+        }
+        .nav-link:hover { 
+            color: var(--primary-color) !important; 
+        }
+        .banner_section { 
+            background: var(--bg-gradient);
+            padding: 80px 0 120px;
+            position: relative;
+            overflow: hidden;
+        }
+        .banner_section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><circle cx="30" cy="30" r="2" fill="%230066ff" opacity="0.1"/></svg>');
+            z-index: 0;
+        }
+        .banner_title { 
+            font-size: 4rem; 
+            font-weight: 800; 
+            color: var(--text-primary); 
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            position: relative;
+        }
+        .banner_title span {
+            color: var(--primary-color);
+            position: relative;
+        }
+        .banner_title span::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 30%;
+            bottom: 0;
+            left: 0;
+            background: var(--accent-color);
+            opacity: 0.1;
+            z-index: -1;
+        }
+        .banner_text { 
+            font-size: 1.25rem; 
+            color: var(--text-secondary); 
+            line-height: 1.8; 
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+        }
+    </style>
+</head>
+<body>
+    <!-- header section start -->
+   <div class="header_section">
+        <nav class="navbar navbar-expand-lg navbar-dark" style="background: linear-gradient(135deg, #10b8d1 0%, #1e90ff 100%); padding: 15px 0;">
+            <div class="container">
+               <h1 class="banner_title">My <span style="color: #d2e48e;">Portfolio</span></h1>
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ml-auto">
+                        <li class="nav-item active">
+                            <a class="nav-link" href="index.html">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="about.html">About</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="gallery.html">Gallery</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="resume.html">Resume</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="contact.html">Contact</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </div>
+    <!-- header section end -->
+
+    <!-- resume section start -->
+    <div class="resume_section layout_padding">
+        <div class="container">
+            <h1 class="resume_title">Resume</h1>
+            
+            <!-- Education Section -->
+            <div class="section_box mb-5">
+                <h2>Education</h2>
+                <div class="resume_item">
+                    <h3>Bachelor of Science in Computer Science</h3>
+                    <p style="font-size:20px;">Rizal College of Taal | 2023 - Present</p>
+                </div>
+            </div>
+
+            <!-- Skills Section -->
+            <div class="section_box mb-5">
+                <h2>Skills</h2>
+                <div class="row">
+                    <div class="col-md-6">
+                        <h3>Technical Skills</h3>
+                        <ul>
+                            <li>Web Development: HTML, CSS, JavaScript</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h3>Soft Skills</h3>
+                        <ul>
+                            <li>Problem Solving</li>
+                            <li>Communication</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Experience Section -->
+           <div class="section_box mb-5">
+                <h2>Project</h2>
+                <div class="resume_item">
+                    <ul>
+                        <li>Restaurant Booking System</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- resume section end -->
+
+    <!-- footer section start -->
+    <div class="footer_section" style="background-color:gray; padding: 20px 0;">
+        <div class="container">
+            <div class="footer_section_2">
+                <div class="row">
+                    <div class="col-lg-4">
+                        <h2 class="footer_text">Connect With Me</h2>
+                        <div class="social_icon">
+                            <ul>
+                                <li><a href="#"><img src="images/fb-icon.png"></a></li>
+                                <li><a href="#"><img src="images/twitter-icon.png"></a></li>
+                                <li><a href="#"><img src="images/in-icon.png"></a></li>
+                                <li><a href="#"><img src="images/instagram-icon.png"></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- footer section end -->
+
+    <!-- Javascript files-->
+    <script src="js/jquery.min.js"></script>
+    <script src="js/popper.min.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/jquery-3.0.0.min.js"></script>
+    <script src="js/plugin.js"></script>
+    <script src="js/custom.js"></script>
+</body>
+</html>

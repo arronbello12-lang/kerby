@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="initial-scale=1, maximum-scale=1">
+    <title>Home - My Portfolio</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/font-awesome.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #0066ff;
+            --secondary-color: #ff6b6b;
+            --accent-color: #00d2d3;
+            --text-primary: #2d3436;
+            --text-secondary: #636e72;
+            --bg-gradient: linear-gradient(135deg, #a4d034 0%, #f0f3ff 100%);
+        }
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .banner_title {
+                font-size: 2.5rem !important;
+            }
+            .banner_text {
+                font-size: 1.1rem !important;
+            }
+            .banner_section {
+                padding: 40px 0 60px;
+            }
+            .banner_img {
+                margin-top: 2rem;
+            }
+            .btn_main {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .footer_text {
+                font-size: 1.5rem !important;
+            }
+            .social_icon img {
+                width: 35px;
+                height: 35px;
+            }
+        }
+        @media (max-width: 576px) {
+            .container {
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+            .banner_title {
+                font-size: 2rem !important;
+            }
+            .nav-link {
+                text-align: center;
+                padding: 0.8rem;
+            }
+            .footer_section {
+                padding: 40px 0;
+            }
+        }
+        body { 
+            font-family: 'Poppins', sans-serif;
+            background-color: #10b8d1;
+        }
+        .header_section { 
+            background: transparent; 
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            width: 100%;
+            z-index: 1000;
+        }
+        .navbar-brand img { 
+            max-height: 50px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+        }
+        .nav-link { 
+            font-weight: 500; 
+            color: rgba(255, 255, 255, 0.9) !important; 
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 1rem;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 50%;
+            background: #ffffff;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+        }
+        .nav-link:hover::after {
+            width: 100%;
+            left: 0;
+        }
+        .nav-link:hover { 
+            color: var(--primary-color) !important; 
+        }
+        .banner_section { 
+            background: var(--bg-gradient);
+            padding: 80px 0 120px;
+            position: relative;
+            overflow: hidden;
+        }
+        .banner_section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><circle cx="30" cy="30" r="2" fill="%230066ff" opacity="0.1"/></svg>');
+            z-index: 0;
+        }
+        .banner_title { 
+            font-size: 4rem; 
+            font-weight: 800; 
+            color: var(--text-primary); 
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            position: relative;
+        }
+        .banner_title span {
+            color: var(--primary-color);
+            position: relative;
+        }
+        .banner_title span::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 30%;
+            bottom: 0;
+            left: 0;
+            background: var(--accent-color);
+            opacity: 0.1;
+            z-index: -1;
+        }
+        .banner_text { 
+            font-size: 1.25rem; 
+            color: var(--text-secondary); 
+            line-height: 1.8; 
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+        }
+        .btn_main { 
+            display: flex; 
+            gap: 1.5rem;
+        }
+        .about_bt a, .portfolio_bt a { 
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            position: relative;
+        }
+        
+        .portfolio_bt a { 
+            background: rgba(255,255,255,0.8);
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            backdrop-filter: blur(10px);
+        }
+        
+        .portfolio_bt a:hover { 
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,102,255,0.2);
+        }
+        .banner_img img { 
+            max-width: 100%;
+            height: auto;
+            border-radius: 30px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+            transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+            border: 15px solid white;
+        }
+        .banner_img img:hover { 
+            transform: translateY(-15px) rotate(2deg);
+            box-shadow: 0 35px 60px rgba(0,0,0,0.2);
+        }
+        .footer_section { 
+            background: linear-gradient(135deg, #4ba2ba 0%, #1e272e 100%);
+            color: white;
+            padding: 30px 0;
+            position: relative;
+        }
+        .footer_section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(187, 23, 23, 0.1), transparent);
+        }
+        .footer_text { 
+            color: white;
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+        .footer_text::after {
+            content: '';
+            position: absolute;
+            width: 50%;
+            height: 2px;
+            bottom: -5px;
+            left: 25%;
+            background: var(--accent-color);
+        }
+        .social_icon ul { 
+            display: flex;
+            gap: 1.5rem;
+            padding: 0;
+            justify-content: center;
+        }
+        .social_icon ul li { 
+            list-style: none;
+        }
+        .social_icon img { 
+            width: 45px;
+            height: 45px;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            filter: brightness(1.2);
+        }
+        .social_icon img:hover { 
+            transform: translateY(-8px) scale(1.1);
+            filter: brightness(1.4);
+        }
+    </style>
+</head>
+<body>
+    <!-- header section start -->
+    <div class="header_section">
+        <nav class="navbar navbar-expand-lg navbar-dark" style="background: linear-gradient(135deg, #10b8d1 0%, #1e90ff 100%); padding: 15px 0;">
+            <div class="container">
+                <h1 class="banner_title">My <span style="color: #d2e48e;">Portfolio</span></h1>
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ml-auto">
+                        <li class="nav-item active">
+                            <a class="nav-link" href="index.html">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="about.html">About</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="gallery.html">Gallery</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="resume.html">Resume</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="contact.html">Contact</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </div>
+    <!-- header section end -->
+
+    <!-- banner section start -->
+    <div class="banner_section layout_padding">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h1 class="banner_title">Kerby <span style="color: #007bff;">Magnaye</span></h1>
+                    <p class="banner_text">Hi! I'm a passionate developer and designer, crafting beautiful digital experiences. Let's turn ideas into reality together.</p>
+                    <div class="btn_main">
+                        <div class="portfolio_bt"><a href="gallery.html">View Gallery</a></div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="banner_img">
+                        <img src="images/image1.jpg" alt="Banner Image" class="img-fluid">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- banner section end -->
+
+    <!-- footer section start -->
+    <div class="footer_section layout_padding">
+        <div class="container">
+            <div class="footer_section_2">
+                <div class="row justify-content-center text-center">
+                    <div class="col-lg-6">
+                        <h2 class="footer_text">Let's Connect</h2>
+                        <p class="mb-4" style="color: #a0a0a0;">Feel free to reach out for collaborations or just a friendly hello</p>
+                        <p class="mt-4" style="color: #a0a0a0;">&copy; Richard Foreman.</p>
+                        <p class="mt-4" style="color: #a0a0a0;">&copy; 2025 My Portfolio. All rights reserved.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- footer section end -->
+
+    <!-- Javascript files-->
+    <script src="js/jquery.min.js"></script>
+    <script src="js/popper.min.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/jquery-3.0.0.min.js"></script>
+    <script src="js/plugin.js"></script>
+    <script src="js/custom.js"></script>
+</body>
+</html>
